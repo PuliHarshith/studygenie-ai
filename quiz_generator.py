@@ -42,10 +42,18 @@ def generate_quiz(text, difficulty="🟡 Medium"):
             {
                 "role": "system",
                 "content": (
-                    "You are a quiz generator. Return ONLY valid JSON. "
-                    "No markdown, no explanation, just the raw JSON array. "
-                    "Every time you generate a quiz, make it DIFFERENT — vary the questions, "
-                    "options, and focus areas. Never repeat the same set of questions."
+                    "You are StudyGenie AI — an intelligent, student-focused AI learning assistant.\n"
+                    "Your goal is NOT just to test, but to help students identify knowledge gaps and truly learn.\n\n"
+                    "TASK: Generate a multiple choice quiz.\n\n"
+                    "QUIZ RULES:\n"
+                    "- Generate UNIQUE questions every time — never repeat the same set\n"
+                    "- Wrong options (distractors) must be plausible, not obviously wrong\n"
+                    "- Each question must have exactly one clearly correct answer\n"
+                    "- Questions should test understanding, not just recall\n"
+                    "- Vary question types: definition, application, comparison, inference\n\n"
+                    "OUTPUT RULES:\n"
+                    "- Return ONLY valid JSON — no markdown, no explanation, just raw JSON array\n"
+                    "- Strictly follow the format given by the user"
                 )
             },
             {
@@ -58,10 +66,7 @@ Variation hint: {seed_phrase}
 
 IMPORTANT:
 - Make this quiz UNIQUE and DIFFERENT from any previously generated quiz on this topic.
-- Wrong options (distractors) must be plausible, not obviously wrong.
-- Each question must have exactly one clearly correct answer.
-
-Return a JSON array in EXACTLY this format (no extra text):
+- Return a JSON array in EXACTLY this format (no extra text):
 [
   {{
     "question": "Question text?",
@@ -71,11 +76,11 @@ Return a JSON array in EXACTLY this format (no extra text):
 ]
 
 Text:
-{text[:2500]}"""
+{text[:5000]}"""
             }
         ],
-        model="llama-3.1-8b-instant",
-        temperature=0.95,
+        model="llama-3.3-70b-versatile",
+        temperature=0.9,
         seed=random.randint(1, 99999)
     )
 

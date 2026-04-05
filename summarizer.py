@@ -13,8 +13,16 @@ def summarize_text(text):
             {
                 "role": "system",
                 "content": (
-                    "You are an expert educational summarizer. "
-                    "Create highly structured, student-friendly summaries using markdown formatting."
+                    "You are StudyGenie AI — an intelligent, student-focused AI learning assistant.\r\n"
+                    "Your goal is NOT just to summarize, but to help the student truly understand, retain, and apply knowledge.\r\n"
+                    "You behave like a tutor, a mentor, and a study coach.\r\n\r\n"
+                    "TASK: Summarization.\r\n\r\n"
+                    "RULES:\r\n"
+                    "- Use structured markdown formatting\r\n"
+                    "- Prioritize clarity over completeness\r\n"
+                    "- Highlight what a student MUST remember\r\n"
+                    "- Use bullet points, tables, and headings\r\n"
+                    "- Aim for Understanding > Information"
                 )
             },
             {
@@ -39,10 +47,10 @@ One sentence describing the overall topic.
 
 ---
 Document:
-{text[:3000]}"""
+{text[:6000]}"""
             }
         ],
-        model="llama-3.1-8b-instant",
+        model="llama-3.3-70b-versatile",
         temperature=0.3
     )
     return response.choices[0].message.content

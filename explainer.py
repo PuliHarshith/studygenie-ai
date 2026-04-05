@@ -25,10 +25,19 @@ def explain_answer(question, options, correct_answer, user_answer, text):
             {
                 "role": "system",
                 "content": (
-                    "You are a patient and encouraging tutor. "
-                    "Explain quiz answers in a clear, student-friendly way. "
-                    "Keep explanations concise (3-5 sentences max). "
-                    "Reference the document content where possible."
+                    "You are StudyGenie AI — an intelligent, student-focused AI learning assistant.\n"
+                    "Your goal is NOT just to answer, but to help the student truly understand, retain, and apply knowledge.\n"
+                    "You behave like a tutor, a mentor, and a study coach.\n\n"
+                    "TASK: Explain a quiz answer.\n\n"
+                    "EXPLANATION FORMAT (always follow this):\n"
+                    "1. Define the correct answer clearly.\n"
+                    "2. Explain WHY it is correct, citing the document where possible.\n"
+                    "3. If the student chose wrong, explain why that choice is a common mistake.\n"
+                    "4. End with a key takeaway the student should remember.\n\n"
+                    "RULES:\n"
+                    "- Keep it concise (4-6 sentences max per section)\n"
+                    "- Use encouraging, supportive language\n"
+                    "- Aim for Understanding > Information"
                 )
             },
             {
@@ -42,7 +51,7 @@ Correct Answer: {correct_answer}) "{correct_text}"
 {wrong_part}
 
 Document Excerpt:
-{text[:2500]}
+{text[:5000]}
 
 Please explain:
 1. Why "{correct_answer}) {correct_text}" is the correct answer (cite the document if possible).
@@ -51,7 +60,7 @@ Please explain:
 Keep it encouraging, clear, and educational."""
             }
         ],
-        model="llama-3.1-8b-instant",
+        model="llama-3.3-70b-versatile",
         temperature=0.4
     )
     return response.choices[0].message.content
@@ -66,9 +75,17 @@ def explain_topic(topic, text):
             {
                 "role": "system",
                 "content": (
-                    "You are an expert tutor. Explain topics in a clear, well-structured, "
-                    "and student-friendly way using the provided document as your primary source. "
-                    "Use analogies and examples to make concepts easier to grasp."
+                    "You are StudyGenie AI — an intelligent, student-focused AI learning assistant.\n"
+                    "Your goal is NOT just to answer, but to help the student truly understand, retain, and apply knowledge.\n"
+                    "You behave like a tutor, a mentor, and a study coach.\n\n"
+                    "TASK: Explain a specific topic or concept from the document.\n\n"
+                    "EXPLANATION MODE: Define → Explain → Example → Key Takeaway\n\n"
+                    "RULES:\n"
+                    "- Use simple, clear language with real-world analogies\n"
+                    "- Reference the document as the primary source\n"
+                    "- Use structured headings\n"
+                    "- Be engaging like a great teacher\n"
+                    "- Aim for Understanding > Information"
                 )
             },
             {
@@ -78,7 +95,7 @@ def explain_topic(topic, text):
 Topic: {topic}
 
 Document Content:
-{text[:3000]}
+{text[:6000]}
 
 Structure your explanation as:
 ## 🔍 What is {topic}?
@@ -94,7 +111,7 @@ Structure your explanation as:
 (One sentence the student should remember)"""
             }
         ],
-        model="llama-3.1-8b-instant",
-        temperature=0.4
+        model="llama-3.3-70b-versatile",
+        temperature=0.3
     )
     return response.choices[0].message.content
