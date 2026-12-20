@@ -1,13 +1,10 @@
-from groq import Groq
-import os
+from llm import MODEL, client
 import json
 import random
 from dotenv import load_dotenv
 
 load_dotenv()
 
-def _client():
-    return Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 DIFFICULTY_INSTRUCTIONS = {
     "🟢 Easy": (
@@ -37,7 +34,7 @@ def generate_quiz(text, difficulty="🟡 Medium"):
 
     difficulty_instruction = DIFFICULTY_INSTRUCTIONS.get(difficulty, DIFFICULTY_INSTRUCTIONS["🟡 Medium"])
 
-    response = _client().chat.completions.create(
+    response = client().chat.completions.create(
         messages=[
             {
                 "role": "system",
@@ -79,7 +76,7 @@ Text:
 {text[:5000]}"""
             }
         ],
-        model="llama-3.3-70b-versatile",
+        model=MODEL,
         temperature=0.9,
         seed=random.randint(1, 99999)
     )

@@ -1,13 +1,10 @@
-from groq import Groq
-import os
+from llm import MODEL, client
 import random
 from datetime import datetime
 from dotenv import load_dotenv
 
 load_dotenv()
 
-def _client():
-    return Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 def ask_about_content(text, question, history=None, rag_mode=False):
     """
@@ -84,9 +81,9 @@ def ask_about_content(text, question, history=None, rag_mode=False):
     # Add the current question
     messages.append({"role": "user", "content": question})
 
-    stream = _client().chat.completions.create(
+    stream = client().chat.completions.create(
         messages=messages,
-        model="llama-3.3-70b-versatile",
+        model=MODEL,
         temperature=0.6 if rag_mode else 0.7,
         stream=True,
     )

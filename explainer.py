@@ -1,12 +1,8 @@
-from groq import Groq
-import os
+from llm import MODEL, client
 from dotenv import load_dotenv
 
 load_dotenv()
 
-def _client():
-    """Return a fresh Groq client using the current env key."""
-    return Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 def explain_answer(question, options, correct_answer, user_answer, text):
     """
@@ -20,7 +16,7 @@ def explain_answer(question, options, correct_answer, user_answer, text):
     if user_answer and user_answer != correct_answer:
         wrong_part = f'\nThe student chose: {user_answer}) "{user_text}". Also briefly explain why this choice is incorrect.'
 
-    response = _client().chat.completions.create(
+    response = client().chat.completions.create(
         messages=[
             {
                 "role": "system",
@@ -60,7 +56,7 @@ Please explain:
 Keep it encouraging, clear, and educational."""
             }
         ],
-        model="llama-3.3-70b-versatile",
+        model=MODEL,
         temperature=0.4
     )
     return response.choices[0].message.content
@@ -70,7 +66,7 @@ def explain_topic(topic, text):
     """
     Explains a specific topic or concept from the document in depth.
     """
-    response = _client().chat.completions.create(
+    response = client().chat.completions.create(
         messages=[
             {
                 "role": "system",
@@ -111,7 +107,7 @@ Structure your explanation as:
 (One sentence the student should remember)"""
             }
         ],
-        model="llama-3.3-70b-versatile",
+        model=MODEL,
         temperature=0.3
     )
     return response.choices[0].message.content

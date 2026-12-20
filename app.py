@@ -1,5 +1,6 @@
-import streamlit as st
+import html
 import os
+import streamlit as st
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -207,7 +208,7 @@ section[data-testid="stSidebar"] .stMarkdown h2 {
 # ═══════════════════════════════════════════════════════════════
 #  API KEY SETUP
 # ═══════════════════════════════════════════════════════════════
-api_key = os.getenv("GROQ_API_KEY", "")
+api_key = os.getenv("GROQ_API_KEY") or st.session_state.get("groq_key", "")
 
 with st.sidebar:
     st.markdown('<h2>🧠 StudyGenie AI</h2>', unsafe_allow_html=True)
@@ -226,7 +227,7 @@ with st.sidebar:
             label_visibility="collapsed"
         )
         if user_key:
-            os.environ["GROQ_API_KEY"] = user_key
+            st.session_state["groq_key"] = user_key
             api_key = user_key
     else:
         st.markdown(
@@ -240,7 +241,7 @@ with st.sidebar:
     st.markdown("### 📂 Document")
     uploaded_file = st.file_uploader(
         "Upload PDF or Image",
-        type=["pdf", "jpg", "png"],
+        type=["pdf", "jpg", "jpeg", "png"],
         label_visibility="collapsed",
         help="Supports PDF, JPG, PNG"
     )
@@ -274,7 +275,7 @@ with st.sidebar:
     st.markdown("---")
     st.markdown(
         '<p style="color: #64748b; font-size: 0.75rem; text-align: center;">'
-        'Powered by Groq + Llama 3.1<br>Built with ❤️ by StudyGenie</p>',
+        'Powered by Groq + GPT-OSS<br>Built with ❤️ by StudyGenie</p>',
         unsafe_allow_html=True
     )
 
@@ -299,13 +300,10 @@ from explainer import explain_answer, explain_topic
 if uploaded_file:
     # Check if a new file is uploaded
     if "doc_name" not in st.session_state or st.session_state["doc_name"] != uploaded_file.name:
-        with open("temp_file", "wb") as f:
-            f.write(uploaded_file.read())
-
         if uploaded_file.type == "application/pdf":
-            text = extract_text_from_pdf("temp_file")
+            text = extract_text_from_pdf(uploaded_file)
         else:
-            text = extract_text_from_image("temp_file")
+            text = extract_text_from_image(uploaded_file.getvalue())
 
         st.session_state["text"] = text
         st.session_state["doc_name"] = uploaded_file.name
@@ -329,7 +327,7 @@ has_doc = "text" in st.session_state and st.session_state["text"]
 if has_doc:
     doc_name = st.session_state.get("doc_name", "Document")
     st.markdown(
-        f'<p class="hero-subtitle">📄 <strong>{doc_name}</strong> loaded • '
+        f'<p class="hero-subtitle">📄 <strong>{html.escape(doc_name)}</strong> loaded • '
         f'{"🔒 RAG Mode" if rag_mode else "🌐 Standard Mode"}</p>',
         unsafe_allow_html=True
     )

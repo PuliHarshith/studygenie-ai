@@ -3,9 +3,8 @@ title: StudyGenie AI
 emoji: 🧠
 colorFrom: indigo
 colorTo: purple
-sdk: streamlit
-sdk_version: 1.56.0
-app_file: app.py
+sdk: docker
+app_port: 8501
 pinned: false
 license: mit
 short_description: AI study tool — summaries, quizzes & Q&A from docs

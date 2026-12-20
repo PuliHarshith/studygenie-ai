@@ -1,7 +1,11 @@
-import easyocr
+from functools import lru_cache
 
-reader = easyocr.Reader(['en'])
 
-def extract_text_from_image(image_path):
-    result = reader.readtext(image_path, detail=0)
-    return " ".join(result)
+@lru_cache(maxsize=1)
+def _reader():
+    import easyocr  # loaded on first image, so the app itself starts quickly
+    return easyocr.Reader(["en"])
+
+
+def extract_text_from_image(image):
+    return " ".join(_reader().readtext(image, detail=0))

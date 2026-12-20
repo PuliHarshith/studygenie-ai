@@ -1,14 +1,11 @@
-from groq import Groq
-import os
+from llm import MODEL, client
 from dotenv import load_dotenv
 
 load_dotenv()
 
-def _client():
-    return Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 def summarize_text(text):
-    response = _client().chat.completions.create(
+    response = client().chat.completions.create(
         messages=[
             {
                 "role": "system",
@@ -50,7 +47,7 @@ Document:
 {text[:6000]}"""
             }
         ],
-        model="llama-3.3-70b-versatile",
+        model=MODEL,
         temperature=0.3
     )
     return response.choices[0].message.content
